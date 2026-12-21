@@ -63,7 +63,8 @@ jobs:
           if [ "${{ steps.key.outputs.signed }}" = "true" ]; then
             TASKS="assembleRelease bundleRelease"
           else
-            TASKS="assembleDebug"
+            # No signing key yet: still build every release output (unsigned) to prove the build works
+            TASKS="assembleDebug assembleRelease bundleRelease"
           fi
           gradle -p android $TASKS --no-daemon --stacktrace 2>&1 | tee build.log
 
