@@ -1,4 +1,5 @@
 name: Build Android app
+# Builds a signed APK and AAB and publishes them as a GitHub Release.
 
 on:
   push:
