@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="preload" href="content.json" as="fetch" crossorigin>
+<title>হিসনুল মুসলিম — ডিজিটাল পাঠক</title>
+<meta name="theme-color" content="#0d5c63">
+<style>
+@font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(fonts/hind-siliguri-bengali-400-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:Hind;font-weight:600;font-display:swap;src:url(fonts/hind-siliguri-bengali-600-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(fonts/hind-siliguri-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Hind;font-weight:600;font-display:swap;src:url(fonts/hind-siliguri-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Amiri;font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f8f6f0,#0b1113);
+  --bg2:light-dark(#f1ede2,#10191c);
+  --card:light-dark(#ffffff,#141f22);
+  --ink:light-dark(#182225,#e6eeec);
+  --mut:light-dark(#5b686b,#92a5a3);
+  --line:light-dark(#e5dfd1,#223135);
+  --teal:light-dark(#0d5c63,#68c5c9);
+  --teal-soft:light-dark(#e8f3f2,#172b2d);
+  --band:light-dark(#0d5c63,#092b30);
+  --band2:light-dark(#083e43,#061d21);
+  --gold:light-dark(#a16d11,#e6bc63);
+  --goldl:#e8c77b;
+  --ok:light-dark(#157347,#49c687);
+  --ar:28px;
+  --bn:17px;
+  --lh:1.78;
+  --f:Hind,"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
+  --fa:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;
+  --side-w:320px;
+  --bar-h:58px;
+  --bnav-h:64px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root.sepia{
+  color-scheme:light;
+  --bg:#f4ebd7;
+  --bg2:#eadcc0;
+  --card:#fbf5e6;
+  --ink:#332617;
+  --mut:#6e5b42;
+  --line:#dfd0b0;
+  --teal:#6b491c;
+  --teal-soft:#ece0c4;
+  --band:#593d19;
+  --band2:#412b0e;
+  --gold:#8c5910;
+}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 var(--bn)/var(--lh) var(--f);
+  overflow-x:clip;
+}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.no-tl .tl{display:none}
+.no-bn .dua .p{display:none}
+
+/* Top Safe Area */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  background:var(--band);
+  z-index:50;
+}
+
+/* App Shell Layout */
+.app{
+  display:flex;
+  min-height:100dvh;
+}
+.sidebar{
+  display:none;
+}
+.main-col{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+/* Top Header Bar */
+.topbar{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:30;
+  background:var(--band);
+  color:#fff;
+  box-shadow:0 1px 0 rgba(0,0,0,.1);
+}
+.topbar-in{
+  max-width:860px;
+  margin:0 auto;
+  height:var(--bar-h);
+  padding:0 max(12px,env(safe-area-inset-left,0px));
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.topbar h1{
+  flex:1;
+  margin:0 6px;
+  font-size:17px;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.ib{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  flex:none;
+  transition:background .15s;
+}
+.ib:hover{background:rgba(255,255,255,.12)}
+.ib.active{background:rgba(255,255,255,.2);color:var(--goldl)}
+.ib svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Reading Progress Bar */
+.prog-track{
+  height:3px;
+  background:rgba(255,255,255,.14);
+  width:100%;
+  overflow:hidden;
+}
+.prog-fill{
+  height:100%;
+  width:0%;
+  background:var(--goldl);
+  transition:width .12s linear;
+}
+
+/* Content Container */
+.main-view{
+  flex:1;
+  padding-bottom:calc(var(--bnav-h) + 28px + env(safe-area-inset-bottom,0px));
+}
+.wrap{
+  max-width:780px;
+  margin:0 auto;
+  padding-left:max(4.5vw,16px,env(safe-area-inset-left,0px));
+  padding-right:max(4.5vw,16px,env(safe-area-inset-right,0px));
+}
+
+/* Bottom Mobile Navigation */
+.bnav{
+  position:fixed;
+  inset:auto 0 0;
+  z-index:30;
+  background:var(--card);
+  border-top:1px solid var(--line);
+  padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+  box-shadow:0 -4px 20px rgba(0,0,0,.05);
+}
+.bnav button{
+  height:54px;
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  color:var(--mut);
+  font-size:12px;
+  font-weight:600;
+}
+.bnav button svg{
+  width:21px;
+  height:21px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.bnav button.on{
+  color:var(--teal);
+  background:var(--teal-soft);
+}
+
+/* Focus Mode */
+body.focus-mode .bnav,
+body.focus-mode .sidebar{
+  display:none!important;
+}
+body.focus-mode .main-view{
+  padding-bottom:48px;
+}
+
+/* Hero Banner */
+.hero{
+  background:linear-gradient(155deg,var(--band),var(--band2));
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.hero svg.orn{
+  position:absolute;
+  right:-70px;
+  top:-50px;
+  width:320px;
+  height:320px;
+  opacity:.85;
+  pointer-events:none;
+}
+.hero-in{
+  position:relative;
+  padding-block:28px 32px;
+  display:grid;
+  gap:8px;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  width:max-content;
+  padding:4px 11px;
+  border-radius:99px;
+  background:rgba(255,255,255,.12);
+  color:var(--goldl);
+  font-size:12px;
+  font-weight:600;
+}
+.hero .ara{
+  font-family:var(--fa);
+  font-size:clamp(30px,5.5vw,42px);
+  color:var(--goldl);
+  line-height:1.35;
+  margin:2px 0 0;
+}
+.hero h2{
+  font-size:clamp(30px,7vw,44px);
+  line-height:1.12;
+  margin:0;
+  font-weight:600;
+}
+.hero .sub{
+  opacity:.9;
+  margin:2px 0 0;
+  font-size:15px;
+  max-width:44ch;
+}
+.hero .by{
+  opacity:.72;
+  font-size:13px;
+  margin:4px 0 0;
+  line-height:1.5;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+.btn{
+  min-height:44px;
+  padding:9px 16px;
+  border-radius:13px;
+  font-weight:600;
+  font-size:15px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .12s,opacity .15s;
+}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--goldl);color:#261a04}
+.btn.sec{background:rgba(255,255,255,.13);color:#fff}
+.btn.out{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn small{font-weight:400;opacity:.85}
+
+/* Section Headings & Cards */
+.sec-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:26px 0 12px;
+  gap:10px;
+}
+.sec-h{
+  font-size:14px;
+  color:var(--mut);
+  font-weight:600;
+  margin:0;
+  letter-spacing:.01em;
+}
+.link-btn{
+  color:var(--teal);
+  font-size:14px;
+  font-weight:600;
+  padding:4px 6px;
+  border-radius:8px;
+}
+
+/* Smart Context Card */
+.moment{
+  margin-top:18px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  border-radius:18px;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  text-align:left;
+  width:100%;
+  box-shadow:0 2px 10px rgba(0,0,0,.03);
+}
+.moment small{display:block;color:var(--gold);font-weight:600;font-size:12px}
+.moment strong{display:block;font-size:17px;line-height:1.35;margin-top:2px}
+.moment span.sub{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.moment .go-pill{
+  flex:none;
+  padding:8px 13px;
+  border-radius:12px;
+  background:var(--teal-soft);
+  color:var(--teal);
+  font-weight:600;
+  font-size:13px;
+}
+
+/* Quick Grid */
+.quick{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.qc{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:6px;
+  min-height:92px;
+  transition:border-color .15s,transform .12s;
+}
+.qc:hover{border-color:var(--teal)}
+.qc b{
+  color:var(--teal);
+  font-size:12px;
+  font-weight:600;
+  background:var(--teal-soft);
+  padding:2px 8px;
+  border-radius:8px;
+  width:max-content;
+}
+.qc span{font-weight:600;font-size:15px;line-height:1.35}
+
+/* Featured Dua Card */
+.feat{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px 18px;
+}
+.feat-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+}
+.feat-top span{font-size:12px;font-weight:600;color:var(--gold)}
+
+/* Category Chips */
+.chips{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:4px 0 10px;
+  scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;
+  padding:7px 13px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  background:var(--card);
+  font-size:13px;
+  font-weight:600;
+  color:var(--mut);
+  white-space:nowrap;
+}
+.chip.on{
+  background:var(--teal);
+  color:var(--bg);
+  border-color:var(--teal);
+}
+
+/* Chapter List / TOC */
+.filter-box{
+  display:flex;
+  gap:8px;
+  margin:14px 0 10px;
+}
+.filter-box input{
+  flex:1;
+  min-height:44px;
+  padding:8px 14px;
+  border-radius:13px;
+  border:1px solid var(--line);
+  background:var(--card);
+  font-size:15px;
+}
+.toc{
+  list-style:none;
+  margin:6px 0 0;
+  padding:0;
+  display:grid;
+  gap:8px;
+}
+.toc li button{
+  width:100%;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  text-align:left;
+  padding:12px 14px;
+  min-height:58px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+  transition:border-color .15s;
+}
+.toc li button:hover{border-color:var(--teal)}
+.toc .n{
+  flex:none;
+  width:36px;
+  height:36px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:var(--teal-soft);
+  color:var(--teal);
+  font-weight:600;
+  font-size:14px;
+}
+.toc .meta{flex:1}
+.toc .t{display:block;font-weight:600;font-size:15px;line-height:1.4}
+.toc .c{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+
+/* Chapter Reader */
+.ch-head{
+  padding-block:24px 12px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:16px;
+}
+.ch-crumb{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--gold);
+  font-weight:600;
+  font-size:13px;
+}
+.ch-head h2{
+  font-size:clamp(23px,4.8vw,32px);
+  line-height:1.28;
+  margin:6px 0 0;
+  font-weight:600;
+}
+.ch-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.pill{
+  font-size:12px;
+  font-weight:600;
+  color:var(--mut);
+  background:var(--bg2);
+  padding:3px 10px;
+  border-radius:99px;
+}
+.p{margin:13px 0}
+.p.b{font-weight:600}
+.ar{
+  font-family:var(--fa);
+  font-size:var(--ar);
+  line-height:2.05;
+  direction:rtl;
+  text-align:right;
+  margin:12px 0;
+  color:var(--ink);
+}
+.ar.q{color:var(--teal)}
+.tl{
+  font-style:italic;
+  color:var(--mut);
+  margin:10px 0;
+  font-size:calc(var(--bn) - 1px);
+  line-height:1.65;
+}
+.ai{font-family:var(--fa);font-size:1.16em;line-height:1.5;unicode-bidi:isolate}
+
+/* Dua Card */
+.dua{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:12px 18px 14px;
+  margin:18px 0;
+  scroll-margin-top:76px;
+  box-shadow:0 2px 12px rgba(0,0,0,.025);
+}
+.dua.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+.dh{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:10px;
+  margin-bottom:8px;
+}
+.dn{
+  background:var(--teal);
+  color:var(--bg);
+  border-radius:10px;
+  padding:2px 10px;
+  font-weight:600;
+  font-size:14px;
+}
+.dh .lab{color:var(--mut);font-size:12px;flex:1;font-weight:600}
+.dh .ib{width:38px;height:38px;color:var(--mut)}
+.dh .ib:hover{background:var(--bg2);color:var(--ink)}
+.dh .ib.on{color:var(--gold)}
+.dh .ib.on svg{fill:currentColor}
+.dh .ib svg{width:19px;height:19px}
+
+/* Tasbih / Repeat Counter Bar */
+.dua-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px dashed var(--line);
+}
+.cnt-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 13px;
+  min-height:36px;
+  border-radius:99px;
+  background:var(--teal-soft);
+  color:var(--teal);
+  font-size:13px;
+  font-weight:600;
+  transition:transform .1s,background .15s;
+}
+.cnt-btn:active{transform:scale(.95)}
+.cnt-btn.done{
+  background:var(--ok);
+  color:#fff;
+}
+.cnt-rst{
+  font-size:12px;
+  color:var(--mut);
+  padding:6px 10px;
+  border-radius:8px;
+}
+.cnt-rst:hover{background:var(--bg2)}
+
+/* Footnote Chips */
+.fn{
+  display:inline-grid;
+  place-items:center;
+  min-width:21px;
+  height:20px;
+  padding:0 5px;
+  margin:0 2px;
+  border-radius:7px;
+  background:var(--teal-soft);
+  color:var(--teal);
+  font-size:12px;
+  font-weight:600;
+  vertical-align:super;
+  line-height:1;
+}
+
+/* Prev / Next Navigation */
+.nav{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:28px 0 18px;
+}
+.nav button{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px 15px;
+  text-align:left;
+  min-height:66px;
+  display:grid;
+  gap:3px;
+}
+.nav button:hover{border-color:var(--teal)}
+.nav button.r{text-align:right}
+.nav small{color:var(--mut);font-size:12px}
+.nav span{font-weight:600;line-height:1.35;font-size:14px}
+
+/* Search & Saved */
+.srch{display:flex;gap:8px;margin:18px 0 10px}
+.srch input{
+  flex:1;
+  font-size:16px;
+  min-height:48px;
+  padding:10px 14px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--card);
+}
+.res{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.res li button{
+  width:100%;
+  text-align:left;
+  padding:13px 15px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+  display:grid;
+  gap:4px;
+}
+.res li button:hover{border-color:var(--teal)}
+.res small{color:var(--teal);font-weight:600;font-size:13px}
+.res span{color:var(--mut);font-size:14px;line-height:1.55}
+mark{background:light-dark(#f6e3b4,#5a4512);color:inherit;border-radius:3px;padding:0 2px}
+.empty{color:var(--mut);padding:34px 12px;text-align:center;font-size:15px}
+
+/* Bottom Sheet / Modal */
+.sheet{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:rgba(0,0,0,.48);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.sheet>div{
+  background:var(--card);
+  color:var(--ink);
+  width:100%;
+  max-width:620px;
+  max-height:84dvh;
+  overflow:auto;
+  border-radius:22px 22px 0 0;
+  padding:16px max(20px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -10px 30px rgba(0,0,0,.22);
+}
+.sheet h3{margin:4px 0 10px;font-size:18px}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);min-height:54px}
+.row label{flex:1;font-size:15px}
+.row input[type=range]{width:44%;accent-color:var(--teal)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);border-radius:11px;padding:7px 12px;min-height:40px;font-size:14px}
+.seg button.on{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true]{background:var(--teal)}.sw[aria-checked=true]::after{left:23px}
+.about{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(var(--bnav-h) + 18px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);
+  background:var(--ink);
+  color:var(--bg);
+  padding:9px 18px;
+  border-radius:12px;
+  z-index:70;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:0 6px 18px rgba(0,0,0,.2);
+}
+.load{padding:80px 20px;text-align:center;color:var(--mut)}
+
+/* Tablet & Desktop Two-Pane Architecture */
+@media(min-width:620px){
+  .quick{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hero svg.orn{right:-20px;width:380px;height:380px}
+}
+@media(min-width:960px){
+  .bnav{display:none}
+  .main-view{padding-bottom:56px}
+  .sidebar{
+    display:flex;
+    flex-direction:column;
+    width:var(--side-w);
+    flex:none;
+    position:sticky;
+    top:env(safe-area-inset-top,0px);
+    height:calc(100dvh - env(safe-area-inset-top,0px));
+    background:var(--card);
+    border-right:1px solid var(--line);
+    z-index:25;
+  }
+  .side-head{
+    padding:16px 16px 12px;
+    border-bottom:1px solid var(--line);
+    background:var(--band);
+    color:#fff;
+  }
+  .side-brand{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .side-brand strong{font-size:18px;font-weight:600}
+  .side-brand span{font-family:var(--fa);color:var(--goldl);font-size:20px}
+  .side-nav{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:4px;
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+  }
+  .side-nav button{
+    padding:8px 4px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:600;
+    color:var(--mut);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+  }
+  .side-nav button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9}
+  .side-nav button.on{background:var(--teal-soft);color:var(--teal)}
+  .side-filter{
+    padding:10px 12px 6px;
+  }
+  .side-filter input{
+    width:100%;
+    height:38px;
+    padding:6px 12px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:var(--bg);
+    font-size:14px;
+  }
+  .side-list{
+    flex:1;
+    overflow-y:auto;
+    padding:6px 10px 20px;
+    list-style:none;
+    margin:0;
+    display:grid;
+    gap:3px;
+  }
+  .side-list button{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:9px 10px;
+    border-radius:11px;
+    text-align:left;
+    font-size:13.5px;
+    line-height:1.35;
+    color:var(--ink);
+  }
+  .side-list button:hover{background:var(--bg2)}
+  .side-list button.on{background:var(--teal-soft);color:var(--teal);font-weight:600}
+  .side-list .sn{
+    flex:none;
+    min-width:26px;
+    height:24px;
+    padding:0 5px;
+    border-radius:7px;
+    background:var(--bg2);
+    color:var(--mut);
+    display:grid;
+    place-items:center;
+    font-size:12px;
+    font-weight:600;
+  }
+  .side-list button.on .sn{background:var(--teal);color:var(--bg)}
+  .sheet{align-items:center;padding:24px}
+  .sheet>div{border-radius:22px;padding:20px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Desktop Persistent Sidebar -->
+  <aside class="sidebar" aria-label="অধ্যায় নেভিগেশন">
+    <div class="side-head">
+      <div class="side-brand">
+        <strong>হিসনুল মুসলিম</strong>
+        <span lang="ar" dir="rtl">حِصْنُ الْمُسْلِمِ</span>
+      </div>
+    </div>
+    <nav class="side-nav" id="sideNav">
+      <button data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>হোম</button>
+      <button data-nav="toc"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>সূচিপত্র</button>
+      <button data-nav="saved"><svg viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg>সংরক্ষিত</button>
+      <button data-nav="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>খুঁজুন</button>
+    </nav>
+    <div class="side-filter">
+      <input id="sideFilter" type="search" placeholder="অধ্যায় খুঁজুন…" aria-label="অধ্যায় ফিল্টার">
+    </div>
+    <ul class="side-list" id="sideList"></ul>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-in">
+        <button class="ib" id="back" aria-label="পিছনে যান" hidden>
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h1 id="ttl">হিসনুল মুসলিম</h1>
+        <button class="ib" id="bFocus" aria-label="ফোকাস মোড" title="ফোকাস মোড" hidden>
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+        <button class="ib" id="bSearch" aria-label="খুঁজুন">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        </button>
+        <button class="ib" id="bSet" aria-label="সেটিংস">
+          <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        </button>
+      </div>
+      <div class="prog-track" id="progTrack" hidden><div class="prog-fill" id="progFill"></div></div>
+    </header>
+
+    <main class="main-view" id="view">
+      <div class="load" id="loadmsg">বইটি লোড হচ্ছে…</div>
+    </main>
+  </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bnav" id="bnav" aria-label="প্রধান মেনু">
+  <button data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>হোম</button>
+  <button data-nav="toc"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>সূচিপত্র</button>
+  <button data-nav="saved"><svg viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg>সংরক্ষিত</button>
+  <button data-nav="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>খুঁজুন</button>
+</nav>
+
+<div class="sheet" id="sheet" hidden><div role="dialog" aria-modal="true" id="sheetIn"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const BD = '০১২৩৪৫৬৭৮৯';
+  const bnNum = n => String(n).replace(/\d/g, d => BD[d]);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+  /* ---------- 1. Storage & Reactive State ---------- */
+  const Storage = {
+    get(k, d) { try { const v = localStorage.getItem('hm3_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('hm3_' + k, JSON.stringify(v)); } catch {} }
+  };
+
+  // Migrate v2 saved/prefs if present
+  const oldPrefs = (() => { try { return JSON.parse(localStorage.getItem('hm2_prefs') || 'null'); } catch { return null; } })();
+  const oldSaved = (() => { try { return JSON.parse(localStorage.getItem('hm2_saved') || 'null'); } catch { return null; } })();
+  const oldLast  = (() => { try { return JSON.parse(localStorage.getItem('hm2_last') || 'null'); } catch { return null; } })();
+
+  const state = {
+    prefs: Object.assign({ ar: 28, bn: 17, tl: true, tr: true, theme: 'auto' }, oldPrefs || {}, Storage.get('prefs', {})),
+    saved: Storage.get('saved', oldSaved || []),
+    last: Storage.get('last', oldLast || null),
+    counts: Storage.get('counts', {}),
+    recentQueries: Storage.get('recentQ', []),
+    focus: false,
+    tocCat: 'all',
+    tocQuery: '',
+    sideQuery: '',
+    view: 'home',
+    curId: null
+  };
+
+  function applyPrefs() {
+    const p = state.prefs;
+    const r = document.documentElement;
+    r.style.setProperty('--ar', p.ar + 'px');
+    r.style.setProperty('--bn', p.bn + 'px');
+    r.classList.toggle('sepia', p.theme === 'sepia');
+    if (p.theme === 'light' || p.theme === 'sepia') { r.dataset.theme = 'light'; r.dataset.mine = '1'; }
+    else if (p.theme === 'dark') { r.dataset.theme = 'dark'; r.dataset.mine = '1'; }
+    else { delete r.dataset.theme; delete r.dataset.mine; }
+    document.body.classList.toggle('no-tl', !p.tl);
+    document.body.classList.toggle('no-bn', !p.tr);
+  }
+
+  /* ---------- 2. Categories & Text Helpers ---------- */
+  const CATEGORIES = [
+    { id: 'all',   label: 'সকল অধ্যায়', match: () => true },
+    { id: 'intro', label: 'ভূমিকা ও ফযীলত', match: s => !s.num },
+    { id: 'daily', label: 'সকাল-সন্ধ্যা ও ঘুম', match: s => s.num && ((s.num >= 1 && s.num <= 9) || (s.num >= 27 && s.num <= 33)) },
+    { id: 'salah', label: 'সালাত ও মসজিদ', match: s => s.num && s.num >= 10 && s.num <= 26 },
+    { id: 'shield',label: 'বিপদ, ঋণ ও সুরক্ষা', match: s => s.num && s.num >= 34 && s.num <= 48 },
+    { id: 'life',  label: 'রোগ, জানাযা ও দো‘আ', match: s => s.num && s.num >= 49 && s.num <= 60 },
+    { id: 'food',  label: 'প্রকৃতি, খাদ্য ও রোযা', match: s => s.num && s.num >= 61 && s.num <= 76 },
+    { id: 'social',label: 'সামাজিকতা ও শিষ্টাচার', match: s => s.num && ((s.num >= 77 && s.num <= 94) || (s.num >= 106 && s.num <= 114)) },
+    { id: 'travel',label: 'সফর ও যাতায়াত', match: s => s.num && s.num >= 95 && s.num <= 105 },
+    { id: 'hajj',  label: 'হজ্জ, তওবা ও তাসবীহ', match: s => s.num && s.num >= 115 && s.num <= 132 }
+  ];
+
+  const QUICK_CARDS = [
+    { id: 'c27', tag: 'প্রতিদিন', label: 'সকাল ও বিকালের যিকির' },
+    { id: 'c28', tag: 'রাত্রি', label: 'ঘুমানোর যিকিরসমূহ' },
+    { id: 'c25', tag: 'সালাত', label: 'সালাম ফিরানোর পর যিকির' },
+    { id: 'c1',  tag: 'প্রভাত', label: 'ঘুম থেকে জেগে উঠার যিকির' }
+  ];
+
+  const AR_RUN = /[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF](?:[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF\u200c\s،؛«»\.\:\-]*[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF»])?/g;
+  const plain = t => String(t).replace(/\[\^\d+\]/g, '').replace(/\n/g, ' ');
+  const norm = t => plain(t).normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200c\u200d]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+
+  function fmt(t, kind) {
+    let s = esc(t);
+    if (kind === 'ar') s = s.replace(/\n/g, '<br>');
+    else s = s.replace(AR_RUN, m => '<span class="ai" dir="rtl" lang="ar">' + m + '</span>');
+    return s.replace(/\[\^(\d+)\]/g, (_, n) => '<button class="fn" data-fn="' + n + '" aria-label="টীকা ' + n + '">' + bnNum(n) + '</button>');
+  }
+
+  function bnToInt(str) {
+    return parseInt([...str].map(c => { const i = BD.indexOf(c); return i >= 0 ? i : c; }).join(''), 10);
+  }
+
+  function detectTargetCount(dua) {
+    const joined = dua.parts.map(p => p.text).join(' ');
+    const mNum = joined.match(/([০-৯\d]+)\s*বার|বার\s*([০-৯\d]+)/);
+    if (mNum) {
+      const val = bnToInt(mNum[1] || mNum[2]);
+      if (val >= 2 && val <= 100) return val;
+    }
+    if (/একশত\s*বার/.test(joined)) return 100;
+    if (/সাত\s*বার|সাতবার/.test(joined)) return 7;
+    if (/তিন\s*বার|তিনবার/.test(joined)) return 3;
+    return null;
+  }
+
+  /* ---------- 3. Data Repository ---------- */
+  const Repo = {
+    raw: null,
+    chapters: [],
+    byId: {},
+    duaLoc: {},
+    duas: [],
+    index: [],
+    init(data) {
+      this.raw = data;
+      this.chapters = data.sections.filter(s => s.items && s.items.length > 0);
+      this.byId = {};
+      this.duaLoc = {};
+      this.duas = [];
+      this.index = [];
+      for (const s of this.chapters) {
+        this.byId[s.id] = s;
+        s._normTitle = norm(s.title);
+        s._duaCount = s.items.filter(i => i.type === 'dua').length;
+        this.index.push({ id: s.id, n: s._normTitle, title: true });
+        for (const it of s.items) {
+          if (it.type === 'dua') {
+            it._target = detectTargetCount(it);
+            this.duaLoc[it.n] = s.id;
+            this.duas.push({ id: s.id, dua: it });
+            for (const p of it.parts) {
+              this.index.push({ id: s.id, dua: it.n, t: p.text, n: norm(p.text) });
+            }
+          } else {
+            this.index.push({ id: s.id, t: it.text, n: norm(it.text) });
+          }
+        }
+      }
+    }
+  };
+
+  /* ---------- 4. Icons & Helpers ---------- */
+  const ICON = {
+    save: '<svg viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>',
+    check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>'
+  };
+
+  function ornament() {
+    const pts = n => Array.from({ length: 16 }, (_, i) => {
+      const a = Math.PI * i / 8, r = i % 2 ? n * .62 : n;
+      return (100 + r * Math.cos(a)).toFixed(1) + ',' + (100 + r * Math.sin(a)).toFixed(1);
+    }).join(' ');
+    return '<g fill="none" stroke="#e8c77b" stroke-width="1.1" opacity=".55"><polygon points="' + pts(92) + '"/><polygon points="' + pts(70) + '" opacity=".8"/><polygon points="' + pts(48) + '"/><circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="99" stroke-opacity=".35"/></g><g fill="#e8c77b" opacity=".18"><polygon points="' + pts(30) + '"/></g>';
+  }
+
+  function timeSuggestion() {
+    const h = new Date().getHours();
+    if (h >= 4 && h < 7)  return { id: 'c1',  badge: 'ফজর ও প্রভাত', title: 'ঘুম থেকে জেগে উঠার যিকিরসমূহ', sub: 'দিনের সূচনা হোক আল্লাহর স্মরণে' };
+    if (h >= 7 && h < 15) return { id: 'c27', badge: 'সকালের যিকির', title: 'সকাল ও বিকালের যিকিরসমূহ', sub: 'সকালের মাসনূন যিকির ও সুরক্ষা দো‘আ' };
+    if (h >= 15 && h < 20)return { id: 'c27', badge: 'বিকালের যিকির', title: 'সকাল ও বিকালের যিকিরসমূহ', sub: 'সন্ধ্যা ও রাতের নিরাপত্তার যিকির' };
+    return { id: 'c28', badge: 'রাত্রির যিকির', title: 'ঘুমানোর যিকিরসমূহ', sub: 'আয়াতুল কুরসী, তিন কুল ও শয়নের দো‘আ' };
+  }
+
+  function setActiveNav(key) {
+    document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === key));
+  }
+
+  function setTopBar(title, { back = false, focus = false, prog = false } = {}) {
+    $('ttl').textContent = title;
+    $('back').hidden = !back;
+    $('bFocus').hidden = !focus;
+    $('progTrack').hidden = !prog;
+    if (!prog) $('progFill').style.width = '0%';
+  }
+
+  function renderSidebarList() {
+    const q = norm(state.sideQuery.trim());
+    const list = Repo.chapters.filter(s => {
+      if (!q) return true;
+      return s._normTitle.includes(q) || (s.num && (String(s.num) === state.sideQuery.trim() || bnNum(s.num) === state.sideQuery.trim()));
+    });
+    $('sideList').innerHTML = list.map(s =>
+      '<li><button data-go="' + s.id + '" class="' + (state.view === 'ch' && state.curId === s.id ? 'on' : '') + '">' +
+      '<span class="sn">' + (s.num ? bnNum(s.num) : '•') + '</span>' +
+      '<span>' + esc(s.title) + '</span></button></li>'
+    ).join('') || '<li class="empty" style="padding:18px;font-size:13px">কোনো অধ্যায় পাওয়া যায়নি</li>';
+  }
+
+  /* ---------- 5. Views ---------- */
+  function partHTML(p) {
+    const t = p.t || p.type;
+    if (t === 'ar') return '<p class="ar' + (p.quran ? ' q' : '') + '" dir="rtl" lang="ar">' + fmt(p.text, 'ar') + '</p>';
+    if (t === 'tl') return '<p class="tl">' + fmt(p.text, 'tl') + '</p>';
+    return '<p class="p' + (p.bold ? ' b' : '') + '">' + fmt(p.text, 'bn') + '</p>';
+  }
+
+  function duaHTML(d) {
+    const on = state.saved.includes(d.n);
+    const qs = d.parts.filter(p => p.quran).map(p => p.quran);
+    const target = d._target;
+    const count = state.counts[d.n] || 0;
+    const done = target ? count >= target : false;
+
+    const counterHTML = '<div class="dua-foot">' +
+      '<button class="cnt-btn' + (done ? ' done' : '') + '" data-count="' + d.n + '">' +
+      (done ? ICON.check + ' সম্পন্ন (' + bnNum(count) + '/' + bnNum(target) + ')' :
+        (target ? 'গণনা: ' + bnNum(count) + ' / ' + bnNum(target) + ' বার' : 'তাসবীহ: ' + bnNum(count))) +
+      '</button>' +
+      (count > 0 ? '<button class="cnt-rst" data-reset="' + d.n + '">রিসেট</button>' : '<span style="font-size:12px;color:var(--mut)">ট্যাপ করে গুনুন</span>') +
+      '</div>';
+
+    return '<article class="dua" id="d' + d.n + '">' +
+      '<div class="dh">' +
+      '<span class="dn">' + bnNum(d.n) + '</span>' +
+      '<span class="lab">' + (qs.length ? 'আল-কুরআন ' + esc(qs.join(', ')) : 'দো‘আ নং ' + bnNum(d.n)) + '</span>' +
+      '<button class="ib" data-copy="' + d.n + '" aria-label="কপি করুন">' + ICON.copy + '</button>' +
+      '<button class="ib' + (on ? ' on' : '') + '" data-save="' + d.n + '" aria-label="' + (on ? 'সংরক্ষণ সরান' : 'সংরক্ষণ করুন') + '" aria-pressed="' + on + '">' + ICON.save + '</button>' +
+      '</div>' +
+      d.parts.map(partHTML).join('') +
+      counterHTML +
+      '</article>';
+  }
+
+  function renderHome() {
+    state.view = 'home'; state.curId = null;
+    setActiveNav('home');
+    setTopBar('হিসনুল মুসলিম', { back: false, focus: false, prog: false });
+    renderSidebarList();
+
+    const lastS = state.last && Repo.byId[state.last.id];
+    const sug = timeSuggestion();
+    const dayIdx = Math.floor(Date.now() / 86400000) % Repo.duas.length;
+    const feat = Repo.duas[dayIdx] || Repo.duas[0];
+    const featAr = feat.dua.parts.find(p => p.t === 'ar');
+    const featBn = feat.dua.parts.find(p => p.t === 'bn' && p.text.length > 15) || feat.dua.parts[0];
+
+    $('view').innerHTML =
+      '<section class="hero"><svg class="orn" viewBox="0 0 200 200" aria-hidden="true">' + ornament() + '</svg>' +
+      '<div class="wrap hero-in">' +
+      '<span class="hero-badge">' + bnNum(Repo.chapters.length - 2) + ' অধ্যায় · ' + bnNum(Repo.duas.length) + ' দো‘আ</span>' +
+      '<p class="ara" lang="ar" dir="rtl">حِصْنُ الْمُسْلِمِ</p>' +
+      '<h2>হিসনুল মুসলিম</h2>' +
+      '<p class="sub">কুরআন ও সুন্নাহ থেকে সংকলিত প্রতিদিনের যিকির ও দো‘আর নির্ভরযোগ্য সংকলন</p>' +
+      '<p class="by">সংকলন: ড. সাঈদ ইবন আলী আল-ক্বাহত্বানী · অনুবাদ: ড. আবু বকর মুহাম্মাদ যাকারিয়া</p>' +
+      '<div class="hero-actions">' +
+      (lastS
+        ? '<button class="btn pri" data-go="' + lastS.id + '" data-dua="' + (state.last.dua || '') + '">পড়া চালিয়ে যান <small>(' + esc(lastS.num ? 'অধ্যায় ' + bnNum(lastS.num) : lastS.title) + ')</small></button>'
+        : '<button class="btn pri" data-go="s0">পড়া শুরু করুন</button>') +
+      '<button class="btn sec" data-nav="toc">সব অধ্যায় দেখুন</button>' +
+      '</div></div></section>' +
+
+      '<div class="wrap">' +
+      '<button class="moment" data-go="' + sug.id + '">' +
+      '<div><small>' + sug.badge + '</small><strong>' + sug.title + '</strong><span class="sub">' + sug.sub + '</span></div>' +
+      '<span class="go-pill">পড়ুন →</span></button>' +
+
+      '<div class="sec-row"><h3 class="sec-h">নিত্যদিনের আমল</h3><button class="link-btn" data-nav="toc">সব অধ্যায়</button></div>' +
+      '<div class="quick">' +
+      QUICK_CARDS.map(q => '<button class="qc" data-go="' + q.id + '"><b>' + q.tag + '</b><span>' + esc(Repo.byId[q.id].title) + '</span></button>').join('') +
+      '</div>' +
+
+      '<div class="sec-row"><h3 class="sec-h">আজকের নির্বাচিত দো‘আ</h3><button class="link-btn" data-go="' + feat.id + '" data-dua="' + feat.dua.n + '">অধ্যায়ে যান</button></div>' +
+      '<div class="feat">' +
+      '<div class="feat-top"><span>দো‘আ ' + bnNum(feat.dua.n) + ' · ' + esc(Repo.byId[feat.id].title) + '</span>' +
+      '<button class="link-btn" data-copy="' + feat.dua.n + '">কপি</button></div>' +
+      (featAr ? '<p class="ar" dir="rtl" lang="ar" style="margin:6px 0">' + fmt(featAr.text, 'ar') + '</p>' : '') +
+      (featBn ? '<p class="p" style="margin:6px 0 0;color:var(--mut)">' + fmt(featBn.text, 'bn') + '</p>' : '') +
+      '</div>' +
+
+      '<div class="sec-row"><h3 class="sec-h">বিষয়ভিত্তিক বিভাগ</h3></div>' +
+      '<div class="chips">' +
+      CATEGORIES.filter(c => c.id !== 'all').map(c => '<button class="chip" data-cat-go="' + c.id + '">' + c.label + '</button>').join('') +
+      '</div>' +
+      '</div>';
+
+    window.scrollTo(0, 0);
+  }
+
+  function renderToc() {
+    state.view = 'toc'; state.curId = null;
+    setActiveNav('toc');
+    setTopBar('সূচিপত্র', { back: false, focus: false, prog: false });
+    renderSidebarList();
+
+    const cat = CATEGORIES.find(c => c.id === state.tocCat) || CATEGORIES[0];
+    const q = norm(state.tocQuery.trim());
+    const filtered = Repo.chapters.filter(s => {
+      if (!cat.match(s)) return false;
+      if (!q) return true;
+      return s._normTitle.includes(q) || (s.num && (String(s.num) === state.tocQuery.trim() || bnNum(s.num) === state.tocQuery.trim()));
+    });
+
+    $('view').innerHTML =
+      '<div class="wrap">' +
+      '<div class="ch-head" style="border:0;margin-bottom:4px"><h2>সূচিপত্র</h2></div>' +
+      '<div class="chips">' +
+      CATEGORIES.map(c => '<button class="chip' + (c.id === state.tocCat ? ' on' : '') + '" data-cat="' + c.id + '">' + c.label + '</button>').join('') +
+      '</div>' +
+      '<div class="filter-box"><input id="tocQ" type="search" placeholder="অধ্যায়ের নাম বা নম্বর লিখুন…" value="' + esc(state.tocQuery) + '" aria-label="অধ্যায় খুঁজুন"></div>' +
+      '<ul class="toc" id="tocList">' +
+      (filtered.length ? filtered.map(s =>
+        '<li><button data-go="' + s.id + '">' +
+        '<span class="n">' + (s.num ? bnNum(s.num) : '•') + '</span>' +
+        '<span class="meta"><span class="t">' + esc(s.title) + '</span>' +
+        '<span class="c">' + (s._duaCount ? bnNum(s._duaCount) + 'টি দো‘আ' : 'ভূমিকা') + (s.page ? ' · পৃষ্ঠা ' + bnNum(s.page) : '') + '</span></span>' +
+        '</button></li>'
+      ).join('') : '<li class="empty">এই বিভাগে কোনো অধ্যায় পাওয়া যায়নি।</li>') +
+      '</ul></div>';
+
+    const inp = $('tocQ');
+    inp.oninput = () => { state.tocQuery = inp.value; renderToc(); const el = $('tocQ'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); };
+    window.scrollTo(0, 0);
+  }
+
+  function renderChapter(id, dua) {
+    const s = Repo.byId[id];
+    if (!s) return Router.go('home');
+    state.view = 'ch'; state.curId = id;
+    setActiveNav('toc');
+    setTopBar(s.num ? 'অধ্যায় ' + bnNum(s.num) : s.title, { back: true, focus: true, prog: true });
+    renderSidebarList();
+
+    const i = Repo.chapters.indexOf(s);
+    const pv = Repo.chapters[i - 1];
+    const nx = Repo.chapters[i + 1];
+    const navBtn = (x, cls, lab) => x
+      ? '<button class="' + cls + '" data-go="' + x.id + '"><small>' + lab + '</small><span>' + esc(x.title) + '</span></button>'
+      : '<span></span>';
+
+    $('view').innerHTML =
+      '<div class="wrap">' +
+      '<div class="ch-head">' +
+      '<div class="ch-crumb">' + (s.num ? 'অধ্যায় ' + bnNum(s.num) : 'প্রারম্ভিক') + (s.page ? ' · পৃষ্ঠা ' + bnNum(s.page) : '') + '</div>' +
+      '<h2>' + esc(s.title) + '</h2>' +
+      '<div class="ch-meta">' +
+      (s._duaCount ? '<span class="pill">' + bnNum(s._duaCount) + 'টি দো‘আ</span>' : '') +
+      '<span class="pill">টীকার সংখ্যায় ট্যাপ করলে সূত্র দেখাবে</span>' +
+      '</div></div>' +
+      s.items.map(it => it.type === 'dua' ? duaHTML(it) : partHTML(it)).join('') +
+      '<div class="nav">' + navBtn(pv, '', '← পূর্ববর্তী অধ্যায়') + navBtn(nx, 'r', 'পরবর্তী অধ্যায় →') + '</div>' +
+      '</div>';
+
+    if (dua && $('d' + dua)) {
+      const el = $('d' + dua);
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.add('flash');
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    state.last = { id, dua: dua || null };
+    Storage.set('last', state.last);
+    updateScrollProgress();
+  }
+
+  function snippet(text, q) {
+    const p = plain(text), n = norm(p), k = n.indexOf(q);
+    if (k < 0) return esc(p.slice(0, 120));
+    const st = Math.max(0, k - 36);
+    const disp = p.normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200c\u200d]/g, '');
+    return (st ? '…' : '') + esc(disp.slice(st, k)) + '<mark>' + esc(disp.slice(k, k + q.length)) + '</mark>' + esc(disp.slice(k + q.length, k + q.length + 78)) + '…';
+  }
+
+  function renderSearch(q = '') {
+    state.view = 'search'; state.curId = null;
+    setActiveNav('search');
+    setTopBar('অনুসন্ধান', { back: true, focus: false, prog: false });
+    renderSidebarList();
+
+    $('view').innerHTML =
+      '<div class="wrap">' +
+      '<form class="srch" id="sf"><input id="q" type="search" placeholder="বাংলা, আরবি বা দো‘আর নম্বর লিখুন…" autocomplete="off" aria-label="অনুসন্ধান"></form>' +
+      '<div class="chips" id="sHints">' +
+      ['সকাল', 'ঘুম', 'ক্ষমা', 'সফর', 'سبحان', 'ঋণ', 'রোগী'].map(w => '<button class="chip" data-sq="' + w + '">' + w + '</button>').join('') +
+      '</div>' +
+      '<ul class="res" id="res"></ul></div>';
+
+    const inp = $('q');
+    inp.value = q;
+    $('sf').onsubmit = e => { e.preventDefault(); inp.blur(); };
+    inp.oninput = () => doSearch(inp.value);
+    window.scrollTo(0, 0);
+    inp.focus();
+    doSearch(q);
+  }
+
+  function doSearch(raw) {
+    const out = $('res');
+    if (!out) return;
+    const trimmed = raw.trim();
+    const q = norm(trimmed);
+    if (!q) {
+      out.innerHTML = '<li class="empty">যেকোনো বাংলা শব্দ, আরবি শব্দ বা দো‘আ নম্বর (যেমন: <b>২৭</b> বা <b>ঘুম</b>) লিখে খুঁজুন।</li>';
+      return;
+    }
+    const num = /^\d+$/.test(trimmed) ? +trimmed : (/^[০-৯]+$/.test(trimmed) ? bnToInt(trimmed) : null);
+    const hits = [];
+    if (num && Repo.duaLoc[num]) {
+      hits.push({ id: Repo.duaLoc[num], dua: num, head: 'দো‘আ ' + bnNum(num) + ' · ' + Repo.byId[Repo.duaLoc[num]].title, html: '' });
+    }
+    for (const e of Repo.index) {
+      if (hits.length >= 80) break;
+      if (e.n.includes(q)) {
+        hits.push({
+          id: e.id,
+          dua: e.dua,
+          head: (e.dua ? 'দো‘আ ' + bnNum(e.dua) + ' · ' : 'অধ্যায় · ') + Repo.byId[e.id].title,
+          html: e.title ? '' : snippet(e.t, q)
+        });
+      }
+    }
+    out.innerHTML = hits.length
+      ? hits.map(h => '<li><button data-go="' + h.id + '" data-dua="' + (h.dua || '') + '"><small>' + esc(h.head) + '</small>' + (h.html ? '<span dir="auto">' + h.html + '</span>' : '') + '</button></li>').join('')
+      : '<li class="empty">কোনো মিল পাওয়া যায়নি। ছোট বা ভিন্ন শব্দ দিয়ে চেষ্টা করুন।</li>';
+  }
+
+  function renderSaved() {
+    state.view = 'saved'; state.curId = null;
+    setActiveNav('saved');
+    setTopBar('সংরক্ষিত দো‘আ', { back: false, focus: false, prog: false });
+    renderSidebarList();
+
+    const list = state.saved.filter(n => Repo.duaLoc[n]).sort((a, b) => a - b);
+    $('view').innerHTML =
+      '<div class="wrap">' +
+      '<div class="ch-head" style="border:0;margin-bottom:4px"><h2>সংরক্ষিত দো‘আ (' + bnNum(list.length) + ')</h2></div>' +
+      (list.length
+        ? '<ul class="res">' + list.map(n => {
+            const s = Repo.byId[Repo.duaLoc[n]];
+            const d = s.items.find(i => i.n === n);
+            const p = d.parts.find(x => x.t === 'bn' && x.text.length > 20) || d.parts[0];
+            return '<li><button data-go="' + s.id + '" data-dua="' + n + '"><small>দো‘আ ' + bnNum(n) + ' · ' + esc(s.title) + '</small><span>' + esc(plain(p.text).slice(0, 115)) + '…</span></button></li>';
+          }).join('') + '</ul>'
+        : '<p class="empty">এখনো কোনো দো‘আ সংরক্ষণ করা হয়নি। যেকোনো দো‘আর বুকমার্ক আইকনে ট্যাপ করে এখানে সংরক্ষণ করুন।</p>') +
+      '</div>';
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- 6. Sheets & Settings ---------- */
+  function openSheet(html) {
+    $('sheetIn').innerHTML = '<div class="grab"></div>' + html + '<div class="hero-actions" style="margin-top:18px"><button class="btn out" data-close="1">বন্ধ করুন</button></div>';
+    $('sheet').hidden = false;
+  }
+  function closeSheet() { $('sheet').hidden = true; }
+
+  function renderSettings() {
+    const p = state.prefs;
+    const seg = (k, opts) => '<div class="seg">' + opts.map(([v, l]) =>
+      '<button data-pref="' + k + '" data-v="' + v + '" class="' + (p[k] === v ? 'on' : '') + '">' + l + '</button>'
+    ).join('') + '</div>';
+
+    openSheet(
+      '<h3>পাঠের সেটিংস</h3>' +
+      '<div class="row"><label for="rAr">আরবি ফন্টের আকার (' + bnNum(p.ar) + ')</label><input id="rAr" type="range" min="20" max="44" step="1" value="' + p.ar + '"></div>' +
+      '<div class="row"><label for="rBn">বাংলা ফন্টের আকার (' + bnNum(p.bn) + ')</label><input id="rBn" type="range" min="14" max="24" step="1" value="' + p.bn + '"></div>' +
+      '<div class="row"><label id="lTl">বাংলা উচ্চারণ দেখান</label><button class="sw" id="tTl" role="switch" aria-labelledby="lTl" aria-checked="' + p.tl + '"></button></div>' +
+      '<div class="row"><label id="lTr">বাংলা অনুবাদ দেখান</label><button class="sw" id="tTr" role="switch" aria-labelledby="lTr" aria-checked="' + p.tr + '"></button></div>' +
+      '<div class="row" style="flex-wrap:wrap"><label>থিম</label>' + seg('theme', [['auto', 'অটো'], ['light', 'দিবা'], ['sepia', 'সেপিয়া'], ['dark', 'রাত']]) + '</div>' +
+      '<p class="about"><b>হিসনুল মুসলিম</b> — ড. সাঈদ ইবন আলী ইবন ওয়াহফ আল-ক্বাহত্বানী। অনুবাদ ও সম্পাদনা: ড. আবু বকর মুহাম্মাদ যাকারিয়া। কুরআনের আয়াতসমূহ তানযীল পাঠ্য অনুসৃত। কিবোর্ড শর্টকাট: খুঁজতে <b>/</b>, পূর্বের/পরের অধ্যায় <b>←</b> / <b>→</b>।</p>'
+    );
+
+    $('rAr').oninput = e => { p.ar = +e.target.value; applyPrefs(); Storage.set('prefs', p); e.target.previousElementSibling.textContent = 'আরবি ফন্টের আকার (' + bnNum(p.ar) + ')'; };
+    $('rBn').oninput = e => { p.bn = +e.target.value; applyPrefs(); Storage.set('prefs', p); e.target.previousElementSibling.textContent = 'বাংলা ফন্টের আকার (' + bnNum(p.bn) + ')'; };
+    $('tTl').onclick = e => { p.tl = !p.tl; e.currentTarget.setAttribute('aria-checked', p.tl); applyPrefs(); Storage.set('prefs', p); };
+    $('tTr').onclick = e => { p.tr = !p.tr; e.currentTarget.setAttribute('aria-checked', p.tr); applyPrefs(); Storage.set('prefs', p); };
+  }
+
+  /* ---------- 7. Utilities & Router ---------- */
+  function toast(m) {
+    const t = $('toast');
+    t.textContent = m; t.hidden = false;
+    clearTimeout(toast.h);
+    toast.h = setTimeout(() => { t.hidden = true; }, 1900);
+  }
+
+  async function copyDua(n) {
+    const s = Repo.byId[Repo.duaLoc[n]];
+    const d = s.items.find(i => i.n === n);
+    const txt = d.parts.map(p => plain(p.text)).join('\n\n') + '\n\n— হিসনুল মুসলিম, দো‘আ ' + bnNum(n);
+    try { await navigator.clipboard.writeText(txt); toast('কপি করা হয়েছে'); }
+    catch {
+      try { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('কপি করা হয়েছে'); }
+      catch { toast('কপি করা সম্ভব হয়নি'); }
+    }
+  }
+
+  function updateScrollProgress() {
+    if (state.view !== 'ch') return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 100;
+    $('progFill').style.width = pct.toFixed(1) + '%';
+  }
+
+  const Router = {
+    go(route, dua) {
+      const h = '#' + route + (dua ? '-d' + dua : '');
+      if (location.hash === h) this.resolve();
+      else location.hash = h;
+    },
+    resolve() {
+      const h = location.hash.slice(1);
+      if (!h || h === 'home') return renderHome();
+      if (h === 'toc') return renderToc();
+      if (h === 'saved') return renderSaved();
+      if (h === 'search') return renderSearch('');
+      const m = h.match(/^([cs]\d+)(?:-d(\d+))?$/);
+      if (m && Repo.byId[m[1]]) return renderChapter(m[1], m[2] ? +m[2] : null);
+      renderHome();
+    }
+  };
+
+  /* ---------- 8. Global Event Delegation ---------- */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) { if (e.target === $('sheet')) closeSheet(); return; }
+    if (t.dataset.close) { closeSheet(); return; }
+    if (t.dataset.nav) { closeSheet(); Router.go(t.dataset.nav); return; }
+    if (t.dataset.go) { closeSheet(); Router.go(t.dataset.go, t.dataset.dua ? +t.dataset.dua : null); return; }
+    if (t.dataset.cat) { state.tocCat = t.dataset.cat; renderToc(); return; }
+    if (t.dataset.catGo) { state.tocCat = t.dataset.catGo; Router.go('toc'); return; }
+    if (t.dataset.sq) { const inp = $('q'); if (inp) { inp.value = t.dataset.sq; doSearch(inp.value); } return; }
+    if (t.dataset.fn) {
+      const num = t.dataset.fn;
+      openSheet('<h3>টীকা ও সূত্র (' + bnNum(num) + ')</h3><p>' + fmt(Repo.raw.footnotes[num] || 'তথ্য পাওয়া যায়নি।', 'bn') + '</p>');
+      return;
+    }
+    if (t.dataset.save) {
+      const n = +t.dataset.save, on = !state.saved.includes(n);
+      state.saved = on ? state.saved.concat(n) : state.saved.filter(x => x !== n);
+      Storage.set('saved', state.saved);
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-pressed', on);
+      toast(on ? 'সংরক্ষিত হয়েছে' : 'সংরক্ষণ সরানো হয়েছে');
+      if (state.view === 'saved') renderSaved();
+      return;
+    }
+    if (t.dataset.copy) { copyDua(+t.dataset.copy); return; }
+    if (t.dataset.count) {
+      const n = +t.dataset.count;
+      state.counts[n] = (state.counts[n] || 0) + 1;
+      Storage.set('counts', state.counts);
+      const card = $('d' + n);
+      const d = Repo.byId[Repo.duaLoc[n]].items.find(i => i.n === n);
+      if (card && d) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = duaHTML(d);
+        card.replaceWith(tmp.firstElementChild);
+      }
+      return;
+    }
+    if (t.dataset.reset) {
+      const n = +t.dataset.reset;
+      delete state.counts[n];
+      Storage.set('counts', state.counts);
+      const card = $('d' + n);
+      const d = Repo.byId[Repo.duaLoc[n]].items.find(i => i.n === n);
+      if (card && d) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = duaHTML(d);
+        card.replaceWith(tmp.firstElementChild);
+      }
+      return;
+    }
+    if (t.dataset.pref) {
+      state.prefs[t.dataset.pref] = t.dataset.v;
+      Storage.set('prefs', state.prefs);
+      applyPrefs();
+      t.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === t));
+      return;
+    }
+  });
+
+  $('back').onclick = () => {
+    if (history.length > 1 && location.hash && location.hash !== '#home') history.back();
+    else Router.go('home');
+  };
+  $('bSearch').onclick = () => Router.go('search');
+  $('bSet').onclick = renderSettings;
+  $('bFocus').onclick = () => {
+    state.focus = !state.focus;
+    document.body.classList.toggle('focus-mode', state.focus);
+    $('bFocus').classList.toggle('active', state.focus);
+    toast(state.focus ? 'ফোকাস মোড চালু' : 'ফোকাস মোড বন্ধ');
+  };
+  $('sideFilter').oninput = e => { state.sideQuery = e.target.value; renderSidebarList(); };
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!$('sheet').hidden) closeSheet();
+      else if (state.focus) { state.focus = false; document.body.classList.remove('focus-mode'); $('bFocus').classList.remove('active'); }
+    }
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === '/') { e.preventDefault(); Router.go('search'); }
+    if (state.view === 'ch' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      const i = Repo.chapters.indexOf(Repo.byId[state.curId]);
+      const target = e.key === 'ArrowRight' ? Repo.chapters[i + 1] : Repo.chapters[i - 1];
+      if (target) Router.go(target.id);
+    }
+  });
+
+  window.addEventListener('hashchange', () => Router.resolve());
+
+  let scrollTimer = null;
+  window.addEventListener('scroll', () => {
+    if (state.view !== 'ch') return;
+    updateScrollProgress();
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const ds = document.querySelectorAll('.dua');
+      let top = null;
+      for (const d of ds) { if (d.getBoundingClientRect().bottom > 90) { top = d; break; } }
+      state.last = { id: state.curId, dua: top ? +top.id.slice(1) : null };
+      Storage.set('last', state.last);
+    }, 350);
+  }, { passive: true });
+
+  /* ---------- 9. Bootstrap ---------- */
+  async function load() {
+    try {
+      const r = await fetch('content.json');
+      if (!r.ok) throw new Error(r.status);
+      const reader = r.body && r.body.getReader ? r.body.getReader() : null;
+      let txt;
+      if (reader) {
+        const chunks = []; let got = 0; const dec = new TextDecoder();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          got += value.length;
+          if ($('loadmsg')) $('loadmsg').textContent = 'বইটি লোড হচ্ছে… ' + bnNum(Math.round(got / 1024)) + ' KB';
+        }
+        txt = chunks.map(c => dec.decode(c, { stream: true })).join('') + dec.decode();
+      } else {
+        txt = await r.text();
+      }
+      Repo.init(JSON.parse(txt));
+      Router.resolve();
+    } catch {
+      $('view').innerHTML = '<div class="load">বইটি লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পুনরায় চেষ্টা করুন।</div>';
+    }
+  }
+
+  applyPrefs();
+  load();
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+})();
+</script>
+</body>
+</html>
